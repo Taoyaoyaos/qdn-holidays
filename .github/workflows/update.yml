@@ -76,6 +76,7 @@ jobs:
         run: |
           mkdir -p _site
           cp holidays.ics _site/holidays.ics
+          cp index.html _site/index.html
 
       - uses: actions/configure-pages@v5
 

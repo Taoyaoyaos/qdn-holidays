@@ -249,7 +249,7 @@ def main() -> int:
         print(f"  {v['name']}: {v['start']} -> {v['end']}")
 
     if changed:
-        data["years"][str(year)] = records
+        data["years"][str(year)] = {**records, "festivals": old.get("festivals", [])}
         data["meta"]["updated"] = now_iso()
         (root / "holidays.json").write_text(
             json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

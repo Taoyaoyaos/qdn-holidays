@@ -92,6 +92,25 @@ def build(data: dict) -> str:
                 "END:VEVENT",
             ]
 
+        # 非放假的民族节庆：随日历一起展示，但类别和标题都标明“非放假”
+        for ev in entry_year.get("festivals", []):
+            start = parse_date(ev["start"])
+            end = parse_date(ev["end"])
+            lines += [
+                "BEGIN:VEVENT",
+                f"UID:qdn-{year}-fest-{ev['key']}@qdn-calendar",
+                f"DTSTAMP:{stamp}",
+                f"DTSTART;VALUE=DATE:{start:%Y%m%d}",
+                f"DTEND;VALUE=DATE:{(end + dt.timedelta(days=1)):%Y%m%d}",
+                f"SUMMARY:{esc(ev['summary'])}",
+                f"DESCRIPTION:{esc(ev['desc'])}",
+                f"CATEGORIES:{esc('民族节庆')}",
+                "TRANSP:TRANSPARENT",
+                "STATUS:CONFIRMED",
+                "SEQUENCE:0",
+                "END:VEVENT",
+            ]
+
     lines.append("END:VCALENDAR")
     return "\r\n".join(fold(x) for x in lines) + "\r\n"
 
@@ -121,8 +140,9 @@ def main() -> int:
     raw = build(data).encode("utf-8")
     validate(raw)
     (root / "holidays.ics").write_bytes(raw)
-    n = sum(len(v) for v in data["years"].values())
-    print(f"holidays.ics 已生成：{n} 个事件，{len(data['years'])} 个年份")
+    hol = sum(1 for v in data["years"].values() for k in ORDER if k in v)
+    fes = sum(len(v.get("festivals", [])) for v in data["years"].values())
+    print(f"holidays.ics 已生成：{hol} 个假日 + {fes} 个节庆，{len(data['years'])} 个年份")
     return 0
 
 
