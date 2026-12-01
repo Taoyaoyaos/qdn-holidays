@@ -1,0 +1,86 @@
+name: 更新黔东南节假日日历
+
+on:
+  schedule:
+    # 每周一 09:17（UTC+8）全年巡检 + 心跳
+    - cron: "17 1 * * 1"
+    # 11–12 月每周四加密检查（州政府通常 12 月初发布）
+    - cron: "17 1 11-12 4"
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "目标年份（留空=明年）"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 抓取州政府通知
+        env:
+          TARGET_YEAR: ${{ inputs.year }}
+        run: |
+          set +e
+          if [ -n "$TARGET_YEAR" ]; then
+            python scripts/fetch_notice.py --year "$TARGET_YEAR" --pages 8 --heartbeat
+          else
+            python scripts/fetch_notice.py --heartbeat
+          fi
+          code=$?
+          if [ "$code" = "2" ]; then
+            echo "尚未发布，本次跳过更新"
+            exit 0
+          fi
+          exit "$code"
+
+      - name: 生成 ICS
+        run: python scripts/build_calendar.py
+
+      - name: 提交变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add holidays.json holidays.ics status.json
+          if git diff --cached --quiet; then
+            echo "没有变更"
+          else
+            git commit -m "chore: 更新节假日数据"
+            git push
+          fi
+
+      - name: 准备 Pages 站点
+        run: |
+          mkdir -p _site
+          cp holidays.ics _site/holidays.ics
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
