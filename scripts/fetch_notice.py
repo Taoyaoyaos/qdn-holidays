@@ -138,7 +138,7 @@ def build_record(key: str, item: str, year: int):
         if start == end:
             end = start + dt.timedelta(days=1)  # 条例：放假 2 天
         return {
-            "name": "州庆（成立纪念日）",
+            "name": "州庆（放假）",
             "start": start.isoformat(),
             "end": end.isoformat(),
             "source": "official",
@@ -156,7 +156,7 @@ def build_record(key: str, item: str, year: int):
 
     lunar = "十月初七" if key == "miaonian" else "十一月初一"
     label = "苗年" if key == "miaonian" else "侗年"
-    name = f"{label}（含补假）" if makeup else label
+    name = f"{label}（放假·补假）" if makeup else f"{label}（放假）"
     if makeup:
         desc = (f"农历{lunar}（{fmt(festival)}，周{w(festival)}）为{label}。\n"
                 f"按《自治条例》第六十八条补假规定，{fmt(end)}（周{w(end)}）补假，共1天。")

@@ -15,7 +15,7 @@ UID:qdn-2026-zhouqing@qdn-calendar
 DTSTAMP:20261201T032448Z
 DTSTART;VALUE=DATE:20260723
 DTEND;VALUE=DATE:20260725
-SUMMARY:州庆（成立纪念日）
+SUMMARY:州庆（放假）
 DESCRIPTION:自治州成立纪念日：7月23日，放假2天。\n7月23日
  （周四）至7月24日（周五）放假。\n来源：https://www.qdn.go
  v.cn/xwzx_5871605/tzgg_5871613/gstg_5871614/202512/t20251203_89010658.html
@@ -29,7 +29,7 @@ UID:qdn-2026-miaonian@qdn-calendar
 DTSTAMP:20261201T032448Z
 DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261117
-SUMMARY:苗年（含补假）
+SUMMARY:苗年（放假·补假）
 DESCRIPTION:农历十月初七（11月15日，周日）为苗年。\n按《
  自治条例》第六十八条补假规定，11月16日（周一）补假
  ，共1天。\n来源：https://www.qdn.gov.cn/xwzx_5871605/tzgg_5871613/g
@@ -44,7 +44,7 @@ UID:qdn-2026-dongnian@qdn-calendar
 DTSTAMP:20261201T032448Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
-SUMMARY:侗年
+SUMMARY:侗年（放假）
 DESCRIPTION:农历十一月初一（12月9日，周三），全州放假1
  天。\n依据《黔东南苗族侗族自治州自治条例》第六十八
  条。\n来源：https://www.qdn.gov.cn/xwzx_5871605/tzgg_5871613/gstg_587
@@ -98,7 +98,7 @@ UID:qdn-2027-zhouqing@qdn-calendar
 DTSTAMP:20261201T032448Z
 DTSTART;VALUE=DATE:20270722
 DTEND;VALUE=DATE:20270724
-SUMMARY:州庆（成立纪念日）
+SUMMARY:州庆（放假）
 DESCRIPTION:自治州成立纪念日：7月23日，放假2天。\n【待官
  方确认】2027年州政府通知尚未发布，暂按7月22日（周四
  ）至23日（周五）预估；以正式通知为准。
@@ -112,7 +112,7 @@ UID:qdn-2027-miaonian@qdn-calendar
 DTSTAMP:20261201T032448Z
 DTSTART;VALUE=DATE:20271104
 DTEND;VALUE=DATE:20271105
-SUMMARY:苗年
+SUMMARY:苗年（放假）
 DESCRIPTION:农历十月初七（11月4日，周四），全州放假1天
  。\n依据《黔东南苗族侗族自治州自治条例》第六十八条
  。
@@ -126,7 +126,7 @@ UID:qdn-2027-dongnian@qdn-calendar
 DTSTAMP:20261201T032448Z
 DTSTART;VALUE=DATE:20271128
 DTEND;VALUE=DATE:20271130
-SUMMARY:侗年（含补假）
+SUMMARY:侗年（放假·补假）
 DESCRIPTION:农历十一月初一为11月28日（周日）。\n按《自治
  条例》第六十八条补假规定，11月29日（周一）补假，共1
  天。
